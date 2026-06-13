@@ -1,0 +1,1 @@
+.code{background:#070e1a;border:1px solid #1e293b;border-radius:8px;padding:16px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#7dd3fc;margin:10px 0;whit

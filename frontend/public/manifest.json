@@ -1,0 +1,25 @@
+{
+  "name": "C.A.P.S. — Continuous Anomaly Protection System",
+  "short_name": "C.A.P.S.",
+  "description": "Autonomous 24/7 public safety monitoring powered by AI",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#1D9E75",
+  "categories": ["security", "safety", "utilities"],
+  "icons": [
+    {
+      "src": "/caps-logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/caps-logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

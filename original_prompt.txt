@@ -1,0 +1,146 @@
+<USER_REQUEST>
+I WANT TO MAKE A NEW PROJECT IN THIS FILE C.A.P.S I HAVE CREATED A PROPER PROMPT PLEASE TRY TO EXECUTE EVERYTHING PROPERLY AND USED ONLY THAT TECHSTACK WHICH IS MENTIONED
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>C.A.P.S. — Antigravity Studio Prompt</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.7;font-size:15px}
+.page{max-width:860px;margin:0 auto;padding:48px 40px}
+.title-block{text-align:center;padding:40px 0 36px;border-bottom:1px solid #1e293b;margin-bottom:40px}
+.logo{font-size:52px;font-weight:700;color:#1D9E75;letter-spacing:-2px}
+.sub{font-size:17px;color:#64748b;margin-top:6px}
+.badge-title{display:inline-block;margin-top:14px;background:#0C447C;color:#B5D4F4;font-size:12px;font-weight:600;padding:4px 18px;border-radius:20px;letter-spacing:.06em}
+.section{margin-bottom:36px}
+.sec-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #1e293b}
+.sec-num{width:30px;height:30px;border-radius:8px;background:#1D9E75;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sec-title{font-size:18px;font-weight:700;color:#f1f5f9}
+h3{font-size:13px;font-weight:600;color:#38BDF8;margin:14px 0 7px;text-transform:uppercase;letter-spacing:.07em}
+p{margin-bottom:10px;color:#94a3b8;font-size:14px}
+ul{margin:0 0 12px;padding:0;list-style:none}
+ul li{padding:5px 0 5px 18px;position:relative;color:#cbd5e1;font-size:14px}
+ul li::before{content:"→";position:absolute;left:0;color:#1D9E75;font-weight:700}
+.code{background:#070e1a;border:1px solid #1e293b;border-radius:8px;padding:16px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#7dd3fc;margin:10px 0;whit
+<truncated 21758 bytes>
+2 [26.9124,75.7873], Jaipur Junction [26.9196,75.7879], Civil Lines [26.9260,75.8235], Vaishali Nagar [26.9041,75.7376], Mansarovar [26.8535,75.7720], Tonk Road [26.8456,75.7912], Ajmer Road [26.9312,75.7456], Sikar Road [26.9521,75.7634], Malviya Nagar [26.8612,75.8145], Raja Park [26.9078,75.8312]
+
+━━━ API KEYS ━━━
+GEMINI_API_KEY → aistudio.google.com (free, required)
+TWILIO_ACCOUNT_SID + TWILIO_AUTH_TOKEN + TWILIO_PHONE_NUMBER → twilio.com (free trial)
+GOOGLE_MAPS_API_KEY → console.cloud.google.com (free $200/month)
+Mock mode works without Twilio + Maps keys.
+
+━━━ BUG FIX ━━━
+main.py: "if tribes:" → "if success:" (Gemini encoding line — critical fix)
+
+━━━ DELIVER ━━━
+backend/main.py + requirements.txt
+frontend/src/pages/Login.jsx, Register.jsx, CCTVDashboard.jsx, AuthorityDashboard.jsx, TestAuthority.jsx
+frontend/public/manifest.json + sw.js
+.env.example + README.md with full setup + run instructions</div>
+  <button class="copy-btn" onclick="
+    const text = document.getElementById('prompt').innerText;
+    navigator.clipboard.writeText(text).then(()=>{
+      this.innerHTML='✅ Copied!';
+      setTimeout(()=>{this.innerHTML='📋 Copy Prompt'},2500);
+    });
+  ">📋 Copy Prompt</button>
+</div>
+
+<div style="text-align:center;padding:40px 0 0;color:#1e293b;font-size:12px">C.A.P.S. — Antigravity Studio Prompt · Final Version</div>
+</div>
+</body>
+</html>
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T17:58:31+05:30.
+
+The user's current state is as follows:
+Active Document: d:\C.A.P.S\backend\.env.example (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 1
+Other open documents:
+- d:\C.A.P.S\backend\.env.example (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>
+<USER_SETTINGS_CHANGE>
+The user changed setting `Model Selection` from None to Claude Opus 4.6 (Thinking). No need to comment on this change if the user doesn't ask about it. If reporting what model you are, please use a human readable name instead of the exact string.
+</USER_SETTINGS_CHANGE>
+<USER_REQUEST>
+CREATE
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T18:01:10+05:30.
+
+The user's current state is as follows:
+Active Document: d:\C.A.P.S\backend\.env.example (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 1
+Other open documents:
+- d:\C.A.P.S\backend\.env.example (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>
+<USER_REQUEST>
+WORKING
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T18:04:12+05:30.
+
+The user's current state is as follows:
+Active Document: d:\C.A.P.S\backend\requirements.txt (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 13
+Other open documents:
+- d:\C.A.P.S\backend\requirements.txt (LANGUAGE_UNSPECIFIED)
+- d:\C.A.P.S\.env.example (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>
+<USER_REQUEST>
+BACKEND ISSUES
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T18:20:04+05:30.
+
+The user's current state is as follows:
+Active Document: d:\C.A.P.S\backend\main.py (LANGUAGE_PYTHON)
+Cursor is on line: 46
+Other open documents:
+- d:\C.A.P.S\frontend\tailwind.config.js (LANGUAGE_JAVASCRIPT)
+- d:\C.A.P.S\frontend\postcss.config.js (LANGUAGE_JAVASCRIPT)
+- d:\C.A.P.S\frontend\index.html (LANGUAGE_HTML)
+- d:\C.A.P.S\backend\main.py (LANGUAGE_PYTHON)
+- d:\C.A.P.S\frontend\vite.config.js (LANGUAGE_JAVASCRIPT)
+</ADDITIONAL_METADATA>
+<USER_REQUEST>
+
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T18:24:59+05:30.
+
+The user's current state is as follows:
+Active Document: d:\C.A.P.S\backend\main.py (LANGUAGE_PYTHON)
+Cursor is on line: 46
+Other open documents:
+- d:\C.A.P.S\.env.example (LANGUAGE_UNSPECIFIED)
+- d:\C.A.P.S\frontend\package.json (LANGUAGE_JSON)
+- d:\C.A.P.S\frontend\tailwind.config.js (LANGUAGE_JAVASCRIPT)
+- d:\C.A.P.S\frontend\postcss.config.js (LANGUAGE_JAVASCRIPT)
+- d:\C.A.P.S\frontend\index.html (LANGUAGE_HTML)
+</ADDITIONAL_METADATA>
+<USER_REQUEST>
+ANALYZE ALL AND DO THE ALL PARTS
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-13T18:26:36+05:30.
+
+The user's current state is as follows:
+Active Document: d:\C.A.P.S\backend\main.py (LANGUAGE_PYTHON)
+Cursor is on line: 46
+Other open documents:
+- d:\C.A.P.S\backend\requirements.txt (LANGUAGE_UNSPECIFIED)
+- d:\C.A.P.S\.env.example (LANGUAGE_UNSPECIFIED)
+- d:\C.A.P.S\frontend\package.json (LANGUAGE_JSON)
+- d:\C.A.P.S\frontend\tailwind.config.js (LANGUAGE_JAVASCRIPT)
+- d:\C.A.P.S\frontend\postcss.config.js (LANGUAGE_JAVASCRIPT)
+</ADDITIONAL_METADATA>
+<USER_SETTINGS_CHANGE>
+The user changed setting `Model Selection` from Claude Opus 4.6 (Thinking) to Gemini 3.1 Pro (High). No need to comment on this change if the user doesn't ask about it. If reporting what model you are, please use a human readable name instead of the exact string.
+</USER_SETTINGS_CHANGE>

@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+__pycache__/
+*.pyc
+venv/
+.env
+caps.sqlite
+clips/
+yolov8n.pt
+.vite/
+dist/
+*.log
