@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { Shield, Camera, Building2, MapPin, Loader2, AlertTriangle, Navigation, Radio } from 'lucide-react'
 
-const API_BASE = 'https://caps-platform-1.onrender.com'
+const API_BASE = import.meta.env.VITE_API_BASE || 'https://caps-platform-1.onrender.com'
 
 const INFRA_TYPES = [
   { id: 'Road', icon: '🛣️', label: 'Road', desc: 'Highway, intersection, flyover' },

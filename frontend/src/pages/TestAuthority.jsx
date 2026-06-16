@@ -8,8 +8,8 @@ import {
   Building2, Phone, FileVideo, Activity, ChevronDown, Route
 } from 'lucide-react'
 
-const API_BASE = 'https://caps-platform-1.onrender.com'
-const WS_BASE = 'wss://caps-platform-1.onrender.com'
+const API_BASE = import.meta.env.VITE_API_BASE || 'https://caps-platform-1.onrender.com'
+const WS_BASE = import.meta.env.VITE_WS_BASE || 'wss://caps-platform-1.onrender.com'
 
 // Fix Leaflet icons
 delete L.Icon.Default.prototype._getIconUrl

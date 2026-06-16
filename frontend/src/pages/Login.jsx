@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { Shield, Camera, Building2, TestTube2, Eye, EyeOff, AlertTriangle, Loader2 } from 'lucide-react'
 
-const API_BASE = 'https://caps-platform-1.onrender.com'
+const API_BASE = import.meta.env.VITE_API_BASE || 'https://caps-platform-1.onrender.com'
 
 const LOGIN_MODES = [
   { id: 'cctv', label: 'CCTV Operator', icon: Camera, color: 'from-emerald-500 to-teal-600', desc: 'Monitor your camera nodes' },
