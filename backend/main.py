@@ -325,23 +325,27 @@ async def validate_with_gemini(frame, event_type: str) -> dict:
         genai.configure(api_key=GEMINI_API_KEY)
 
         prompt = (
-            f"Analyze this CCTV camera frame. A detection alert was logged for: {event_type}. "
-            "Check specifically for: vehicles at abnormal angles, visible smoke or fire, "
-            "debris on road, vehicles blocking lanes, collision impact damage, "
-            "or person on railway track. "
-            "Classify severity. Respond ONLY with JSON: "
-            '{"severity": "NONE" or "MINOR" or "MAJOR", "confidence": 0-100, "reason": "brief explanation"}'
+            f"You are analyzing a CCTV frame. A detection system flagged: {event_type}.\n"
+            "STRICT CLASSIFICATION RULES — follow these EXACTLY:\n"
+            "- NONE: Normal traffic flow, no visible damage, no obstructions, no people in danger.\n"
+            "- MINOR: Stalled or stopped vehicle partially blocking a lane, minor fender-bender with no visible injuries, "
+            "small debris on road, person near (but not on) railway tracks.\n"
+            "- MAJOR: Overturned or severely damaged vehicle, multi-vehicle collision with visible impact damage, "
+            "fire or heavy smoke, person ON railway tracks, large debris blocking road, vehicles at unnatural angles (flipped/sideways).\n\n"
+            "IMPORTANT: If the scene shows NORMAL traffic with vehicles driving in lanes, classify as NONE regardless of vehicle count.\n"
+            "Respond ONLY with valid JSON, no other text:\n"
+            '{"severity": "NONE" or "MINOR" or "MAJOR", "confidence": 0-100, "reason": "one-sentence explanation"}'
         )
 
         success, buffer = cv2.imencode('.jpg', frame)
-        if success:  # BUG FIX: was "if tribes:"
+        if success:
             img_bytes = buffer.tobytes()
             img_b64 = base64.b64encode(img_bytes).decode()
 
             model = genai.GenerativeModel("gemini-2.5-flash-preview-04-17")
             response = model.generate_content(
                 [prompt, {"mime_type": "image/jpeg", "data": img_b64}],
-                generation_config={"temperature": 0.0}
+                generation_config={"temperature": 0.0, "top_p": 1.0, "top_k": 1}
             )
 
             text = response.text.strip()
@@ -595,7 +599,12 @@ async def escalate_alert(old_alert: Alert, incident: Incident, is_test: bool = F
 # DETECTION PIPELINE
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 def anomaly_heuristic(results, infra_type: str) -> bool:
-    """Simple anomaly heuristic based on detection results."""
+    """Improved anomaly heuristic — filters out normal traffic.
+    
+    For Road: requires evidence of a crash, not just vehicles being present.
+    Checks for: bounding box overlap (collision), unusual aspect ratios
+    (flipped/sideways vehicles), or abnormally dense clustering.
+    """
     if results is None or len(results) == 0:
         return False
 
@@ -605,21 +614,82 @@ def anomaly_heuristic(results, infra_type: str) -> bool:
 
     target_classes = CLASS_MAP.get(infra_type, [0, 2, 3])
 
+    # Collect relevant detections
+    detections = []
     for box in boxes:
         cls_id = int(box.cls[0])
         conf = float(box.conf[0])
         if cls_id in target_classes and conf > 0.5:
-            # For Road: detect multiple vehicles close together or unusual positions
-            if infra_type == "Road":
-                if len(boxes) >= 2 and conf > 0.6:
-                    return True
-            # For Railway: any person detected on track
-            elif infra_type == "Railway":
-                if cls_id == 0 and conf > 0.5:
-                    return True
-            # For Urban: high-confidence detection
-            elif conf > 0.6:
+            x1, y1, x2, y2 = box.xyxy[0].tolist()
+            w = x2 - x1
+            h = y2 - y1
+            detections.append({
+                'cls': cls_id, 'conf': conf,
+                'x1': x1, 'y1': y1, 'x2': x2, 'y2': y2,
+                'w': w, 'h': h, 'area': w * h
+            })
+
+    if not detections:
+        return False
+
+    # For Railway: any person (class 0) detected is an anomaly
+    if infra_type == "Railway":
+        for d in detections:
+            if d['cls'] == 0 and d['conf'] > 0.5:
                 return True
+        return False
+
+    # For Road: look for crash indicators, NOT just vehicle presence
+    if infra_type == "Road":
+        vehicle_dets = [d for d in detections if d['cls'] in [2, 3, 5, 7]]
+        
+        if len(vehicle_dets) < 2:
+            return False
+        
+        # Check 1: Bounding box overlap (vehicles colliding / piled up)
+        for i in range(len(vehicle_dets)):
+            for j in range(i + 1, len(vehicle_dets)):
+                a, b = vehicle_dets[i], vehicle_dets[j]
+                # Calculate IoU (Intersection over Union)
+                ix1 = max(a['x1'], b['x1'])
+                iy1 = max(a['y1'], b['y1'])
+                ix2 = min(a['x2'], b['x2'])
+                iy2 = min(a['y2'], b['y2'])
+                if ix1 < ix2 and iy1 < iy2:
+                    inter = (ix2 - ix1) * (iy2 - iy1)
+                    union = a['area'] + b['area'] - inter
+                    iou = inter / union if union > 0 else 0
+                    if iou > 0.15:  # Significant overlap = likely collision
+                        return True
+        
+        # Check 2: Unusual aspect ratio (vehicle flipped sideways / overturned)
+        for d in vehicle_dets:
+            aspect = d['w'] / d['h'] if d['h'] > 0 else 1
+            # Normal vehicles are wider than tall (aspect > 1).
+            # A very tall narrow bbox (aspect < 0.6) or extremely wide (aspect > 4)
+            # suggests a flipped or overturned vehicle.
+            if aspect < 0.6 or aspect > 4.0:
+                if d['conf'] > 0.6:
+                    return True
+        
+        # Check 3: Unusually dense cluster (5+ vehicles in a small region)
+        if len(vehicle_dets) >= 5:
+            # Check if most vehicles are packed into a small area
+            all_x = [d['x1'] + d['w'] / 2 for d in vehicle_dets]
+            all_y = [d['y1'] + d['h'] / 2 for d in vehicle_dets]
+            spread_x = max(all_x) - min(all_x)
+            spread_y = max(all_y) - min(all_y)
+            frame_h, frame_w = results[0].orig_shape
+            # If 5+ vehicles are packed into less than 30% of the frame
+            if spread_x < frame_w * 0.3 and spread_y < frame_h * 0.3:
+                return True
+
+        return False
+
+    # For Urban/Industrial: require higher confidence threshold
+    for d in detections:
+        if d['conf'] > 0.75:
+            return True
 
     return False
 

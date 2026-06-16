@@ -8,6 +8,9 @@ import {
   Building2, Phone, FileVideo, Activity, ChevronDown, Route
 } from 'lucide-react'
 
+const API_BASE = 'https://caps-platform-1.onrender.com'
+const WS_BASE = 'wss://caps-platform-1.onrender.com'
+
 // Fix Leaflet icons
 delete L.Icon.Default.prototype._getIconUrl
 L.Icon.Default.mergeOptions({
@@ -116,7 +119,7 @@ export default function TestAuthority() {
   const [mapBounds, setMapBounds] = useState(null)
 
   useEffect(() => {
-    fetch(`/api/authority/${authId}`)
+    fetch(`${API_BASE}/api/authority/${authId}`)
       .then(r => r.json())
       .then(setAuthority)
       .catch(() => {})
@@ -124,8 +127,7 @@ export default function TestAuthority() {
 
   // WebSocket
   useEffect(() => {
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-    const ws = new WebSocket(`${protocol}//${window.location.host}/ws/test-authority/${authId}`)
+    const ws = new WebSocket(`${WS_BASE}/ws/test-authority/${authId}`)
     wsRef.current = ws
 
     ws.onmessage = (event) => {
@@ -185,7 +187,7 @@ export default function TestAuthority() {
 
   const fetchOSRMRoute = async (originLat, originLng, destLat, destLng) => {
     try {
-      const res = await fetch(`/api/route/osrm?origin_lat=${originLat}&origin_lng=${originLng}&dest_lat=${destLat}&dest_lng=${destLng}`)
+      const res = await fetch(`${API_BASE}/api/route/osrm?origin_lat=${originLat}&origin_lng=${originLng}&dest_lat=${destLat}&dest_lng=${destLng}`)
       const data = await res.json()
 
       if (data.routes && data.routes.length > 0) {
@@ -214,7 +216,7 @@ export default function TestAuthority() {
   const handleAccept = async (alertId) => {
     const alert = alerts.find(a => a.id === alertId)
     try {
-      const res = await fetch(`/api/alerts/${alertId}/accept`, { method: 'POST' })
+      const res = await fetch(`${API_BASE}/api/alerts/${alertId}/accept`, { method: 'POST' })
       const data = await res.json()
       alarm.stop()
       setAlerts(prev => prev.filter(a => a.id !== alertId))
@@ -238,7 +240,7 @@ export default function TestAuthority() {
 
   const handleDecline = async (alertId) => {
     try {
-      await fetch(`/api/alerts/${alertId}/decline`, { method: 'POST' })
+      await fetch(`${API_BASE}/api/alerts/${alertId}/decline`, { method: 'POST' })
       alarm.stop()
       setAlerts(prev => prev.filter(a => a.id !== alertId))
     } catch (err) {
@@ -446,7 +448,7 @@ export default function TestAuthority() {
                     {/* Snapshot */}
                     {incident?.snapshot_path && (
                       <div className="rounded-xl overflow-hidden border border-caps-border">
-                        <img src={`/api/incidents/${incident.id}/snapshot`} alt="Incident" className="w-full max-h-56 object-contain bg-black" />
+                        <img src={`${API_BASE}/api/incidents/${incident.id}/snapshot`} alt="Incident" className="w-full max-h-56 object-contain bg-black" />
                       </div>
                     )}
 
@@ -462,7 +464,7 @@ export default function TestAuthority() {
                         </button>
                         {playingClip === incident.id && (
                           <div className="mt-2 rounded-xl overflow-hidden border border-caps-border">
-                            <video src={`/clips/${incident.clip_path}`} controls autoPlay className="w-full max-h-56 bg-black" />
+                            <video src={`${API_BASE}/clips/${incident.clip_path}`} controls autoPlay className="w-full max-h-56 bg-black" />
                           </div>
                         )}
                       </div>

@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { Shield, Camera, Building2, TestTube2, Eye, EyeOff, AlertTriangle, Loader2 } from 'lucide-react'
 
+const API_BASE = 'https://caps-platform-1.onrender.com'
+
 const LOGIN_MODES = [
   { id: 'cctv', label: 'CCTV Operator', icon: Camera, color: 'from-emerald-500 to-teal-600', desc: 'Monitor your camera nodes' },
   { id: 'authority', label: 'Authority', icon: Building2, color: 'from-blue-500 to-indigo-600', desc: 'Emergency response terminal' },
@@ -37,14 +39,14 @@ export default function Login() {
     try {
       let res
       if (mode === 'test-authority') {
-        res = await fetch('/api/auth/login/test-authority', {
+        res = await fetch(`${API_BASE}/api/auth/login/test-authority`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ phone, authority_name: authorityName, department })
         })
       } else {
         const endpoint = mode === 'cctv' ? '/api/auth/login/cctv' : '/api/auth/login/authority'
-        res = await fetch(endpoint, {
+        res = await fetch(`${API_BASE}${endpoint}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password })

@@ -6,6 +6,9 @@ import {
   Building2, Phone, FileVideo, Activity, ChevronDown
 } from 'lucide-react'
 
+const API_BASE = 'https://caps-platform-1.onrender.com'
+const WS_BASE = 'wss://caps-platform-1.onrender.com'
+
 const DEPARTMENTS = {
   'Hospital': '🏥',
   'Police Station': '🚔',
@@ -117,12 +120,12 @@ export default function AuthorityDashboard() {
 
   // Fetch authority info
   useEffect(() => {
-    fetch(`/api/authority/${authId}`)
+    fetch(`${API_BASE}/api/authority/${authId}`)
       .then(r => r.json())
       .then(setAuthority)
       .catch(() => {})
 
-    fetch(`/api/authority/${authId}/incidents`)
+    fetch(`${API_BASE}/api/authority/${authId}/incidents`)
       .then(r => r.json())
       .then(setIncidents)
       .catch(() => {})
@@ -130,8 +133,7 @@ export default function AuthorityDashboard() {
 
   // WebSocket connection
   useEffect(() => {
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-    const ws = new WebSocket(`${protocol}//${window.location.host}/ws/authority/${authId}`)
+    const ws = new WebSocket(`${WS_BASE}/ws/authority/${authId}`)
     wsRef.current = ws
 
     ws.onmessage = (event) => {
@@ -199,7 +201,7 @@ export default function AuthorityDashboard() {
 
   const handleAccept = async (alertId) => {
     try {
-      const res = await fetch(`/api/alerts/${alertId}/accept`, { method: 'POST' })
+      const res = await fetch(`${API_BASE}/api/alerts/${alertId}/accept`, { method: 'POST' })
       const data = await res.json()
       alarm.stop()
 
@@ -221,7 +223,7 @@ export default function AuthorityDashboard() {
 
   const handleDecline = async (alertId) => {
     try {
-      await fetch(`/api/alerts/${alertId}/decline`, { method: 'POST' })
+      await fetch(`${API_BASE}/api/alerts/${alertId}/decline`, { method: 'POST' })
       alarm.stop()
       setAlerts(prev => prev.filter(a => a.id !== alertId))
     } catch (err) {
@@ -374,7 +376,7 @@ export default function AuthorityDashboard() {
                     {incident?.snapshot_path && (
                       <div className="rounded-xl overflow-hidden border border-caps-border">
                         <img
-                          src={`/api/incidents/${incident.id}/snapshot`}
+                          src={`${API_BASE}/api/incidents/${incident.id}/snapshot`}
                           alt="Incident snapshot"
                           className="w-full max-h-64 object-contain bg-black"
                         />
@@ -394,7 +396,7 @@ export default function AuthorityDashboard() {
                         {playingClip === incident.id && (
                           <div className="mt-2 rounded-xl overflow-hidden border border-caps-border">
                             <video
-                              src={`/clips/${incident.clip_path}`}
+                              src={`${API_BASE}/clips/${incident.clip_path}`}
                               controls
                               autoPlay
                               className="w-full max-h-64 bg-black"

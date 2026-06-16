@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { Shield, Camera, Building2, MapPin, Loader2, AlertTriangle, Navigation, Radio } from 'lucide-react'
 
+const API_BASE = 'https://caps-platform-1.onrender.com'
+
 const INFRA_TYPES = [
   { id: 'Road', icon: '🛣️', label: 'Road', desc: 'Highway, intersection, flyover' },
   { id: 'Railway', icon: '🚂', label: 'Railway', desc: 'Track, junction, crossing' },
@@ -73,7 +75,7 @@ export default function Register() {
     try {
       let res
       if (mode === 'cctv') {
-        res = await fetch('/api/auth/register/cctv', {
+        res = await fetch(`${API_BASE}/api/auth/register/cctv`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -89,7 +91,7 @@ export default function Register() {
           })
         })
       } else {
-        res = await fetch('/api/auth/register/authority', {
+        res = await fetch(`${API_BASE}/api/auth/register/authority`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

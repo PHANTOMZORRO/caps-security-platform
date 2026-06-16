@@ -8,6 +8,9 @@ import {
   ChevronRight, LogOut, Phone, Eye
 } from 'lucide-react'
 
+const API_BASE = 'https://caps-platform-1.onrender.com'
+const WS_BASE = 'wss://caps-platform-1.onrender.com'
+
 // Fix Leaflet marker icons
 delete L.Icon.Default.prototype._getIconUrl
 L.Icon.Default.mergeOptions({
@@ -59,7 +62,7 @@ export default function CCTVDashboard() {
 
   // Fetch node info
   useEffect(() => {
-    fetch(`/api/cctv/${nodeId}`)
+    fetch(`${API_BASE}/api/cctv/${nodeId}`)
       .then(r => r.json())
       .then(data => {
         setNode(data)
@@ -68,12 +71,12 @@ export default function CCTVDashboard() {
       })
       .catch(() => {})
 
-    fetch(`/api/cctv/${nodeId}/incidents`)
+    fetch(`${API_BASE}/api/cctv/${nodeId}/incidents`)
       .then(r => r.json())
       .then(setIncidents)
       .catch(() => {})
 
-    fetch('/api/stats/response-times')
+    fetch(`${API_BASE}/api/stats/response-times`)
       .then(r => r.json())
       .then(setResponseStats)
       .catch(() => {})
@@ -81,8 +84,7 @@ export default function CCTVDashboard() {
 
   // WebSocket connection
   useEffect(() => {
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-    const ws = new WebSocket(`${protocol}//${window.location.host}/ws/cctv/${nodeId}`)
+    const ws = new WebSocket(`${WS_BASE}/ws/cctv/${nodeId}`)
     wsRef.current = ws
 
     ws.onopen = () => {
@@ -132,7 +134,7 @@ export default function CCTVDashboard() {
             setStatus('SECURE')
             addLog('ACCEPTED', `✅ ${data.authority_name} (${data.department}) accepted — ${data.response_time}s response`, 'success')
             // Refresh stats
-            fetch('/api/stats/response-times').then(r => r.json()).then(setResponseStats).catch(() => {})
+            fetch(`${API_BASE}/api/stats/response-times`).then(r => r.json()).then(setResponseStats).catch(() => {})
             break
 
           case 'STATUS_UPDATE':
@@ -189,7 +191,7 @@ export default function CCTVDashboard() {
     formData.append('node_id', nodeId)
 
     try {
-      const res = await fetch('/api/test/upload', { method: 'POST', body: formData })
+      const res = await fetch(`${API_BASE}/api/test/upload`, { method: 'POST', body: formData })
       const data = await res.json()
       if (data.assigned_location) {
         setTestLocation(data.assigned_location)
@@ -274,7 +276,7 @@ export default function CCTVDashboard() {
                 </div>
                 <div className="video-feed">
                   <img
-                    src={`/video/${nodeId}`}
+                    src={`${API_BASE}/video/${nodeId}`}
                     alt="Live CCTV Feed with YOLO Detection"
                     className="w-full h-full object-contain bg-black"
                     onError={(e) => {
@@ -516,7 +518,7 @@ export default function CCTVDashboard() {
                       {testResult.clip_path ? (
                         <div className="mt-3">
                           <video
-                            src={`/clips/${testResult.clip_path}`}
+                            src={`${API_BASE}/clips/${testResult.clip_path}`}
                             controls
                             autoPlay
                             loop
@@ -526,7 +528,7 @@ export default function CCTVDashboard() {
                       ) : testResult.snapshot_path && (
                         <div className="mt-3">
                           <img
-                            src={`/api/incidents/${testResult.id}/snapshot`}
+                            src={`${API_BASE}/api/incidents/${testResult.id}/snapshot`}
                             alt="Incident snapshot"
                             className="w-full rounded-lg border border-caps-border"
                           />
